@@ -1,103 +1,82 @@
-import React, { FC, useEffect, useState } from 'react'
+import React, { FC, useState } from 'react'
 import Image from 'next/image';
 import SkillData from '../../../../public/data/data.json'
-import { ResumeSvgIcons } from '@/SvgIcons/svgIcons';
-import { ArrowRight } from '@phosphor-icons/react';
+import PersonalData from '../../../../public/data/personalInfo.json'
+import { calculateExperience } from '@/utils/experience';
 
-export const Skills: FC = () => {
-    const [circleStyle, setCircleStyle] = useState({});
-    const [animationClass, setAnimationClass] = useState("");
+const { personalInfo } = PersonalData;
 
-    const handleMouseEnter = (e: any) => {
-        const rect = e.target.getBoundingClientRect();
-        const relX = e.clientX - rect.left;
-        const relY = e.clientY - rect.top;
-
-        setCircleStyle({
-            left: `${relX}px`,
-            top: `${relY}px`,
-        });
-        setAnimationClass("animate-explode");
-
-        console.log(circleStyle);
-    };
-
-    const handleMouseLeave = (e: any) => {
-        const rect = e.target.getBoundingClientRect();
-        const relX = e.clientX - rect.left;
-        const relY = e.clientY - rect.top;
-
-        setCircleStyle({
-            left: `${relX}px`,
-            top: `${relY}px`,
-        });
-        setAnimationClass("animate-desplode");
-    };
-
-
-
+// Icon tile: if the SVG file is missing, show the first letter instead of a broken image
+const SkillIcon: FC<{ file: string; title: string; decorative?: boolean }> = ({ file, title, decorative }) => {
+    const [failed, setFailed] = useState(false);
 
     return (
-        <>
-            <section id={'skills'} className='pt-[50px] md:pt-[60px] lg:pt-[120px] pb-[50px] md:pb-[60px] lg:pb-[120px]'>
-                <div className='container'>
-                    <div className='flex gap-3 flex-wrap xl:flex-nowrap justify-between items-end pb-10 sm:pb-8 lg:pb-16'>
-                        <div data-aos="fade-up" className='w-full xl:w-[75%]'>
-                            <div className='flex items-center gap-2'>
-                                <div className='w-1 h-10 sm:h-14 lg:h-16 bg-mediumTealGreen'></div>
-                                <h1 className='text-4xl sm:text-5xl lg:text-[56px] font-semibold text-white ml-2'>What I Do</h1>
-                            </div>
-                            <p className='text-base lg:text-lg text-white250 mt-2 lg:mt-4'>I have more than 3 years' experience building software for clients. Want to find out more about my experience? Check out my  online resume and project portfolio.</p>
-                            <p className='text-base lg:text-lg text-white250 mt-2 lg:mt-4'>Below is a quick overview of my main skills and technologies I've learned and built some projects using. </p>
-                        </div>
-                    </div>
-                    <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 lg:gap-8'>
-                        {SkillData.skills.map((skill) => (
-                            <div key={skill.id} data-aos="fade-up" data-aos-duration={skill.duration} className="rounded-sm">
-                                <div className="px-4 py-5 bg-slate-800 border-[1px] border-skillsBoxBorder transition-all h-full">
-                                    <div className="flex items-center gap-5">
-                                        <Image src={`/svgImage/${skill.icon1}`} width={35} height={35} alt={skill.title} />
-                                        {skill.icon2 && <Image src={`/svgImage/${skill.icon2}`} width={35} height={35} alt={skill.title} />}
-                                    </div>
-                                    <h4 className="text-base sm:text-lg lg:text-xl leading-[120%] font-medium mt-3 md:mt-6 mb-2 md:mb-3 text-white">
-                                        {skill.title}
-                                    </h4>
-                                    <p className={`text-base md:text-lg md:leading-[120%] text-white250`}>
-                                        {skill.description}
-                                    </p>
+        <div className='flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-900/70 ring-1 ring-white/10 transition-all duration-300 group-hover:scale-105 group-hover:ring-mediumTealGreen/50'>
+            {failed ? (
+                <span className='text-xl font-bold text-mediumTealGreen'>{title.charAt(0)}</span>
+            ) : (
+                <Image
+                    src={`/svgImage/${file}`}
+                    width={32}
+                    height={32}
+                    alt={decorative ? '' : title}
+                    className='h-8 w-8 object-contain'
+                    onError={() => setFailed(true)}
+                />
+            )}
+        </div>
+    );
+};
 
+export const Skills: FC = () => {
+    const experience = calculateExperience(new Date(personalInfo.careerStartDate));
+
+    return (
+        <section id={'skills'} className='border-b border-homeBorderColor px-0 py-12 sm:py-14 lg:py-16'>
+            <div className='container'>
+                <div className='pb-8 sm:pb-10 lg:pb-14'>
+                    <div data-aos="fade-up" className='w-full max-w-[860px]'>
+                        <div className='flex items-center gap-3'>
+                            <div className='h-10 w-1 shrink-0 bg-mediumTealGreen sm:h-14 lg:h-16'></div>
+                            <h1 className='ml-1 text-3xl font-semibold leading-tight text-white sm:text-5xl lg:text-[56px]'>What I Do</h1>
+                        </div>
+                        <p className='mt-3 text-base leading-relaxed text-white250 sm:text-lg'>{`I have ${experience}+ years of experience building web applications for government and enterprise clients. Want to know more? Check out my resume and project portfolio.`}</p>
+                        <p className='mt-3 text-base leading-relaxed text-white250 sm:text-lg'>{`Below is a quick overview of the main skills and technologies I work with every day.`}</p>
+                    </div>
+                </div>
+
+                <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4'>
+                    {SkillData.skills.map((skill, index) => (
+                        <div key={skill.id} data-aos="fade-up" data-aos-duration={skill.duration} className='h-full'>
+                            <div className='group relative flex h-full min-h-[240px] flex-col overflow-hidden rounded-xl border border-skillsBoxBorder bg-gradient-to-b from-slate-800 to-slate-800/60 p-5 transition-all duration-300 hover:-translate-y-2 hover:border-mediumTealGreen/60 hover:shadow-[0_14px_32px_-12px_rgba(120,171,149,0.45)] sm:p-6'>
+                                {/* Top accent line that slides in on hover */}
+                                <span className='absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-mediumTealGreen to-teal-300 transition-transform duration-500 group-hover:scale-x-100'></span>
+
+                                {/* Soft glow in the corner */}
+                                <span className='pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-mediumTealGreen/10 blur-2xl transition-colors duration-300 group-hover:bg-mediumTealGreen/30'></span>
+
+                                {/* Card number */}
+                                <span className='absolute right-4 top-4 text-sm font-semibold text-white/15 transition-colors duration-300 group-hover:text-mediumTealGreen/70'>
+                                    {String(index + 1).padStart(2, '0')}
+                                </span>
+
+                                <div className='relative flex h-14 items-center gap-3'>
+                                    <SkillIcon file={skill.icon1} title={skill.title} />
+                                    {skill.icon2 && <SkillIcon file={skill.icon2} title={skill.title} decorative />}
+                                    {skill.icon3 && <SkillIcon file={skill.icon3} title={skill.title} decorative />}
                                 </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-            <section className='pt-[50px] md:pt-[60px] lg:pt-[120px] pb-[50px] md:pb-[60px] lg:pb-[120px] newProject'>
-                <div className='container newProject-content'>
-                    <div className='flex gap-3 flex-wrap xl:flex-nowrap justify-between items-end pb-10 sm:pb-8 lg:pb-16'>
-                        <div data-aos="zoom-in-left" className='w-full xl:w-[636px]'>
-                            <h1 className='text-4xl sm:text-5xl lg:text-[56px] font-semibold text-white ml-2'>Let’s Work together</h1>
-                            <p className='text-base lg:text-lg text-white250 mt-2 lg:mt-4'>"I am a passionate software engineer, delivering high-quality solutions through my expertise and dedication. Currently working full-time, I am always open to exploring new opportunities to grow and contribute."</p>
-                        </div>
 
-                        <div data-aos="zoom-in-right">
-                            <div className='overflow-hidden relative inline-block rounded-[50px]'>
-                                <span style={circleStyle} className={`rounded-full absolute left-0 top-0 w-0 h-0 ml-0 mt-0 pointer-events-none duration-500 ${animationClass}`}></span>
-                                <a href="#"
-                                    className="inline-block bg-mediumTealGreen text-white font-medium text-lg min-w-[120px] w-max text-center transition duration-700 no-underline px-5 py-4 z-[100000]"
-                                    onMouseEnter={handleMouseEnter}
-                                    onMouseLeave={handleMouseLeave}
-                                >
-                                    <span className="relative flex items-center justify-center gap-2 ">
-                                        <ArrowRight width='18px' height='18px' fill='var(--white-color)' />
-                                        Let’s Contact Me
-                                    </span>
-                                </a>
+                                <h4 className='relative mb-2 mt-5 text-lg font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-mediumTealGreen lg:text-xl'>
+                                    {skill.title}
+                                </h4>
+                                <p className='relative text-sm leading-relaxed text-white/75 sm:text-base'>
+                                    {skill.description}
+                                </p>
                             </div>
                         </div>
-                    </div>
+                    ))}
                 </div>
-            </section>
-        </>
+            </div>
+        </section>
     )
 }

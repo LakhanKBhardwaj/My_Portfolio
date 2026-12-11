@@ -1,17 +1,16 @@
 {
   "menu": [
-     
-      { "id": 1, "name": "About Me", "path": "/", "icon": "ph-user" },
-      { "id": 2, "name": "Projects", "path": "/projectDetails", "icon": "ph-shopping-bag" },
-      { "id": 3, "name": "Resume", "path": "#resume", "icon": "ph-read-cv-logo" },
-      { "id": 4, "name": "Contact", "path": "#contact", "icon": "ph-envelope" }
-  ],
-
+  { "id": 1, "name": "About Me", "path": "/#about", "icon": "ph-user" },
+  { "id": 2, "name": "Skills", "path": "/#skills", "icon": "ph-code" },
+  { "id": 3, "name": "Projects", "path": "/#projects", "icon": "ph-shopping-bag" },
+  { "id": 4, "name": "Resume", "path": "/files/Lakhan_Kumar_Bhardwaj_Resume.pdf", "icon": "ph-read-cv-logo" },
+  { "id": 5, "name": "Contact", "path": "/#contact", "icon": "ph-envelope" }
+],
   "socialMedia": [
-      {"id": 1, "name": "Facebook", "url": "https://facebook.com", "icon": "ph-facebook-logo" },
-      {"id": 2, "name": "Instagram", "url": "https://instagram.com", "icon": "ph-instagram-logo" },
-      {"id": 3, "name": "Linkedin", "url": "https://linkedin.com", "icon": "ph-linkedin-logo" },
-      {"id": 4, "name": "X", "url": "https://x.com", "icon": "ph-x-logo" }
+    { "id": 1, "name": "LinkedIn", "url": "https://linkedin.com/in/lakhan-kumar-bhardwaj", "icon": "ph-linkedin-logo" },
+    { "id": 2, "name": "GitHub", "url": "https://github.com/LakhanKBhardwaj", "icon": "ph-github-logo" },
+    { "id": 3, "name": "Email", "url": "mailto:lk.bhardwaj1995@gmail.com", "icon": "ph-envelope" },
+    { "id": 4, "name": "WhatsApp", "url": "https://wa.me/918947079776", "icon": "ph-whatsapp-logo" }
   ],
 
   "icons": [
@@ -21,69 +20,21 @@
   ],
 
   "skills": [
-    {
-      "id": 1,
-      "icon1": "javascript.svg",
-      "icon2": "typescript.svg",
-      "title": "JavaScript & TypeScript",
-      "duration": 500,
-      "description": "Proficient in writing clean and efficient JavaScript code for web applications, with hands-on experience in building dynamic, interactive user interfaces."
-    },
-    {
-      "id": 2,
-      "icon1": "react.svg",
-      "icon2": "angular.svg",
-      "title": "React & Angular",
-      "duration": 600,
-      "description": "Experienced in building React-based web applications, utilizing modern concepts such as hooks, state management, and component-based architecture."
-    },
-    {
-      "id": 3,
-      "icon1": "nodejs.svg",
-      "icon2": "",
-      "title": "Node.js",
-      "duration": 700,
-      "description": "Skilled in backend development using Node.js, creating RESTful APIs and managing server-side functionality."
-    },
-    {
-      "id": 4,
-      "icon1": "html.svg",
-      "icon2": "css.svg",
-      "title": "HTML & CSS",
-      "duration": 800,
-      "description": "Well-versed in TypeScript, ensuring type safety and improving code maintainability in large-scale applications."
-    },
-    {
-      "id": 5,
-      "icon1": "bootstrap.svg",
-      "icon2": "",
-      "title": "BootStrap",
-      "duration": 500,
-      "description": "Well-versed in TypeScript, ensuring type safety and improving code maintainability in large-scale applications."
-    },
-    {
-      "id": 6,
-      "icon1": "tailwind-css.svg",
-      "icon2": "",
-      "title": "Tailwind CSS",
-      "duration": 600,
-      "description": "Well-versed in TypeScript, ensuring type safety and improving code maintainability in large-scale applications."
-    },
-    {
-      "id": 7,
-      "icon1": "mysql.svg",
-      "icon2": "",
-      "title": "MYSQL Database",
-      "duration": 700,
-      "description": "Well-versed in TypeScript, ensuring type safety and improving code maintainability in large-scale applications."
-    },
-    {
-      "id": 8,
-      "icon1": "laravel.svg",
-      "icon2": "",
-      "title": "Laravel",
-      "duration": 800,
-      "description": "Well-versed in TypeScript, ensuring type safety and improving code maintainability in large-scale applications."
-    }
+    { "id": 1, "icon1": "javascript.svg", "icon2": "typescript.svg", "title": "JavaScript & TypeScript", "duration": 500,
+      "description": "Writing clean, maintainable JavaScript and type-safe TypeScript for dynamic, interactive web applications." },
+    { "id": 2, "icon1": "react.svg", "icon2": "Next.js.svg", "icon3": "angular.svg", "title": "React, Next.js & Angular", "duration": 600,
+      "description": "Building responsive, reusable UI components, dashboards and data-heavy interfaces with server-side rendering and lazy loading." },
+    { "id": 3, "icon1": "nodejs.svg", "icon2": "Express.svg", "title": "Node.js & Express.js", "duration": 700,
+      "description": "Designing REST APIs with JWT authentication, role-based access control and input validation." },
+    { "id": 4, "icon1": "PHP.svg", "icon2": "laravel.svg", "title": "PHP", "duration": 800,
+      "description": "Started my career with PHP-based web applications and still maintain and extend PHP projects." },
+    { "id": 5, "icon1": "html.svg", "icon2": "css.svg", "title": "HTML, CSS & SCSS", "duration": 500,
+      "description": "Creating semantic, accessible and cross-browser compatible layouts with modern CSS." },
+    { "id": 6, "icon1": "tailwind-css.svg", "icon2": "bootstrap.svg", "title": "Tailwind CSS & Bootstrap", "duration": 600,
+      "description": "Shipping consistent, responsive interfaces quickly using utility-first styling and component frameworks." },
+    { "id": 7, "icon1": "mysql.svg", "icon2": "MongoDB.svg", "title": "MySQL & MongoDB", "duration": 700,
+      "description": "Designing tables, relationships and optimized queries for reporting, plus flexible document models in MongoDB." },
+    { "id": 8, "icon1": "git.svg", "icon2": "GitHub.svg", "title": "Git & Deployment", "duration": 800,
+      "description": "Managing releases with Git, GitHub and GitLab, and deploying on Linux servers using Nginx and PM2." }
   ]
 }

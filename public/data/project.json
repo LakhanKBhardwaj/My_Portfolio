@@ -1,73 +1,104 @@
 {
-    "projects": [
-        {
-            "id": 1,
-            "name": "To-Do List Application",
-            "description": "A simple Todo list app where users can create, edit, delete, and view their to-do items efficiently.",
-            "service": "Web Development",
-            "Requirements": {
-                "frontend": {
-                    "technology": "Embedded JavaScript",
-                    "styling": "Tailwind CSS"
-                },
-                "backend": {
-                    "technology": "Node.js",
-                    "framework": "Express.js"
-                },
-                "database": {
-                    "technology": "MongoDB",
-                    "orm": "Mongoose (for schema management)"
-                },
-                "features": [
-                    "Add new to-do items",
-                    "Edit existing tasks",
-                    "Delete tasks",
-                    "View a list of all tasks",
-                    "Store tasks in MongoDB for persistence"
-                ]
-            },
-            "projectOverview": [
-                "The To-Do List App provides an easy-to-use interface where users can manage their daily tasks efficiently.", 
-                "The app allows users to create, modify, and remove tasks while storing them in a MongoDB database for data persistence.",
-                "The app ensures a seamless experience with a clean UI and smooth interactions."
-            ],
-            "Challenge": {
-                "problemStatement": "Users often struggle with organizing their tasks efficiently. Many existing solutions are either too complex or lack persistence.",
-                "keyChallenges": [
-                    "Implementing CRUD operations effectively, ",
-                    "Ensuring data is stored persistently in MongoDB, ",
-                    "Creating a responsive UI with CSS, ",
-                    "Handling form validation and user input efficiently."
-                ]
-            },
-            "approachAndSolution": {
-                "approach": "The project was built using Node.js and Express for the backend, while EJS and CSS were used for rendering the frontend. MongoDB was chosen for its flexibility in storing to-do items dynamically.",
-                "solution": [
-                    "Developed RESTful API endpoints for CRUD operations, ",
-                    "Integrated Mongoose for efficient schema management, ",
-                    "Implemented responsive UI using Tailwind CSS, ",
-                    "Ensured real-time updates and data persistence in MongoDB."
-                ]
-            },
-            "screenshot": "/Images/ToDoList.png"
+  "projects": [
+    {
+      "id": 5,
+      "name": "AI Job Platform",
+      "createdAt": "2025-06-01",
+      "type": "Personal",
+      "status": "In Progress",
+      "screenshot": "",
+      "description": "An AI-powered job platform that matches job seekers with roles based on their resume and skills. Currently building it end to end on my own.",
+      "Requirements": {
+        "frontend": {
+          "technology": "Next.js"
         },
-        {
-            "id": 2,
-            "name": "Task Management",
-            "backend": "Node.js",
-            "frontend": "react.js",
-            "database": "MongoDB",
-            "screenshot": "/Images/taskManagement.png",
-            "description": "This is project 2."
+        "backend": {
+          "technology": "Node.js"
         },
-        {
-            "id": 3,
-            "name": "Resume Builder App",
-            "backend": "Node.js",
-            "frontend": "Next.js",
-            "database": " MySQL",
-            "screenshot": "/Images/ResumeBuilderApp.png",
-            "description": "This Resume Builder App will allow users to create, edit, and download resumes dynamically."
+        "database": {
+          "technology": "MongoDB"
         }
-    ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "BWSIMP",
+      "createdAt": "2025-08-01",
+      "type": "Company",
+      "status": "In Progress",
+      "screenshot": "",
+      "description": "A Management Information System (MIS) for a government project, built as part of the company team. I work on features, data handling and the user interface.",
+      "Requirements": {
+        "frontend": {
+          "technology": "React / Next.js"
+        },
+        "backend": {
+          "technology": "Node.js / Express"
+        },
+        "database": {
+          "technology": "MySQL"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Task Management App",
+      "createdAt": "2023-11-01",
+      "type": "Personal",
+      "status": "Completed",
+      "screenshot": "/Images/taskManagement.png",
+      "description": "Built for my own daily use to plan work, set priorities and track progress. Supports adding, editing and completing tasks with status filters.",
+      "Requirements": {
+        "frontend": {
+          "technology": "React"
+        },
+        "backend": {
+          "technology": "Node.js"
+        },
+        "database": {
+          "technology": "MongoDB"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "CRM Platform",
+      "createdAt": "2023-08-01",
+      "type": "Personal",
+      "status": "Completed",
+      "screenshot": "",
+      "description": "A customer relationship management dashboard to manage leads, customers and follow-ups in one place with a clean, easy-to-use interface.",
+      "Requirements": {
+        "frontend": {
+          "technology": "React"
+        },
+        "backend": {
+          "technology": "Node.js"
+        },
+        "database": {
+          "technology": "MongoDB"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "name": "Todo List",
+      "createdAt": "2021-03-01",
+      "type": "Personal",
+      "status": "Completed",
+      "screenshot": "/Images/todoList.png",
+      "description": "My first project: a simple todo app to add, edit, delete and complete tasks. It is where I learned the basics of components and state.",
+      "Requirements": {
+        "frontend": {
+          "technology": "React"
+        },
+        "backend": {
+          "technology": "Node.js"
+        },
+        "database": {
+          "technology": "MongoDB"
+        }
+      }
+    }
+  ]
 }

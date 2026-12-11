@@ -1,17 +1,22 @@
 import React, { FC, useEffect, useState } from 'react'
 
 export const Preloader: FC<{ onFinish: () => void }> = ({ onFinish }) => {
-
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    // Simulate content loading delay
-    const timer = setTimeout(() => {
+    const loadTimer = setTimeout(() => {
       setIsLoaded(true);
     }, 500);
 
-    return () => clearTimeout(timer);
-  }, []);
+    const finishTimer = setTimeout(() => {
+      onFinish();
+    }, 1500);
+
+    return () => {
+      clearTimeout(loadTimer);
+      clearTimeout(finishTimer);
+    };
+  }, [onFinish]);
 
   return (
    <div className={`loader-wrapper ${isLoaded ? "loaded" : ""}`}>

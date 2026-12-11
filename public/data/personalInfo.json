@@ -1,0 +1,18 @@
+{
+  "personalInfo": {
+    "name": "Lakhan Kumar Bhardwaj",
+    "title": "Full Stack Developer",
+    "typedRoles": ["Full Stack Developer", "React & Next.js Developer", "Node.js Developer"],
+    "email": "lk.bhardwaj1995@gmail.com",
+    "location": "Jaipur, India",
+    "bio": "Full Stack Developer with {experience}+ years of experience building scalable MIS, government and enterprise web applications using React.js, Next.js, Node.js, Express.js and MySQL. I handle everything from database design and REST APIs to secure authentication, dashboards and deployment.",
+    "careerStartDate": "2021-11-01",
+    "profileImage": "Lakhan.png",
+    "backgroundPattern": "pattern.png",
+    "contactText": "I am a Full Stack Developer who enjoys turning complex requirements into reliable, user-friendly applications. I am currently working full-time and am open to freelance projects and new opportunities.",
+    "resume": {
+      "label": "View Resume",
+      "link": "/files/Lakhan_Kumar_Bhardwaj_Resume.pdf"
+    }
+  }
+}

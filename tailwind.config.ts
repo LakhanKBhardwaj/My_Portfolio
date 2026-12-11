@@ -14,6 +14,8 @@ const config: Config = {
           'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
       fontFamily: {
+        heading: ['var(--font-heading)', 'system-ui', 'sans-serif'],
+        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
         verdana: ['Verdana', 'sans-serif'],
       },
       colors: {
@@ -33,7 +35,7 @@ const config: Config = {
         skillsBoxBorder: 'rgba(143, 143, 143, 0.25)'
       },
       container :{
-        padding: 'calc(1.5rem * 0.5);',
+        padding: 'calc(1.5rem * 0.5)',
         center: true
       },
       animation: {
